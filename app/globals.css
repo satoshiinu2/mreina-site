@@ -5,6 +5,11 @@
   --card: #171a21;
   --border: #262b36;
   --accent: #6ea8fe;
+  /* motion: one easing, three durations — everything moves the same way */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 0.25s;
+  --dur-med: 0.7s;
+  --dur-slow: 0.9s;
 }
 
 * {
@@ -27,6 +32,17 @@ a {
 
 a:hover {
   text-decoration: underline;
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--accent);
+  color: #0f1115;
 }
 
 .site-header {
@@ -53,6 +69,12 @@ a:hover {
 
 .site-header nav a {
   color: var(--muted);
+  padding: 8px 4px;
+  transition: color var(--dur-fast) var(--ease-out);
+}
+
+.site-header nav a:hover {
+  color: var(--fg);
 }
 
 main {
@@ -70,6 +92,13 @@ main {
   line-height: 1.15;
   letter-spacing: -0.02em;
   margin: 0 0 20px;
+  text-wrap: balance;
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding: 48px 0 36px;
+  }
 }
 
 .hero p {
@@ -81,9 +110,18 @@ main {
   font-size: 1.05rem;
 }
 
+section {
+  scroll-margin-top: 24px;
+}
+
 section h2 {
   font-size: 1.4rem;
-  margin: 40px 0 16px;
+  letter-spacing: -0.01em;
+  margin: 56px 0 16px;
+}
+
+section:first-of-type h2 {
+  margin-top: 40px;
 }
 
 .project-grid {
@@ -98,7 +136,9 @@ section h2 {
   overflow-x: auto;
   padding-bottom: 12px;
   scroll-snap-type: x proximity;
+  scroll-padding: 0 24px;
   -webkit-overflow-scrolling: touch;
+  mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
 }
 
 .tools-scroll .project-card {
@@ -120,6 +160,17 @@ section h2 {
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 20px;
+  transition: border-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+}
+
+.project-card:hover {
+  border-color: #33405a;
+  transform: translateY(-2px);
+}
+
+.project-card h3 a .ext-arrow {
+  color: var(--muted);
+  font-size: 0.85em;
 }
 
 .project-card h3 {
@@ -153,6 +204,11 @@ section h2 {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.link-list a {
+  display: inline-block;
+  padding: 8px 0;
 }
 
 .site-footer {
@@ -381,7 +437,8 @@ section h2 {
 
 .word-rise > span {
   display: inline-block;
-  animation: top-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  will-change: transform;
+  animation: top-rise var(--dur-slow) var(--ease-out) both;
 }
 
 @keyframes top-rise {
@@ -390,18 +447,18 @@ section h2 {
 }
 
 .hero .subtitle {
-  animation: top-fade-up 0.7s ease 0.45s both;
+  animation: top-fade-up 0.8s var(--ease-out) 0.75s both;
 }
 
 @keyframes top-fade-up {
-  from { opacity: 0; transform: translateY(10px); }
+  from { opacity: 0; transform: translateY(8px); }
   to { opacity: 1; transform: none; }
 }
 
 .reveal {
   opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: translateY(14px);
+  transition: opacity var(--dur-med) var(--ease-out), transform var(--dur-med) var(--ease-out);
 }
 
 .reveal.is-in {
@@ -420,11 +477,18 @@ section h2 {
   border-bottom: 1px solid var(--border);
   padding: 10px 0;
   white-space: nowrap;
+  mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
+}
+
+.tag-marquee:hover .tag-marquee-track,
+.tag-marquee:focus-within .tag-marquee-track {
+  animation-play-state: paused;
 }
 
 .tag-marquee-track {
   display: inline-block;
-  animation: top-marquee 22s linear infinite;
+  will-change: transform;
+  animation: top-marquee 28s linear infinite;
   color: var(--muted);
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 0.88rem;
@@ -443,6 +507,11 @@ section h2 {
   }
   .reveal {
     opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .project-card,
+  .project-card:hover {
     transform: none;
     transition: none;
   }

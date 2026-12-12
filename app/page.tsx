@@ -31,7 +31,7 @@ function WordRise({ text, base = 0 }: { text: string; base?: number }) {
       {text.split(" ").map((w, i) => (
         <span key={i}>
           <span className="word-rise">
-            <span style={{ animationDelay: `${base + i * 90}ms` }}>{w}</span>
+            <span style={{ animationDelay: `${base + i * 80}ms` }}>{w}</span>
           </span>{" "}
         </span>
       ))}
@@ -49,7 +49,7 @@ export default function Home() {
         <h1 aria-label="No leaks here. Just code.">
           <WordRise text="No leaks here." />
           <br />
-          <WordRise text="Just code." base={280} />
+          <WordRise text="Just code." base={240} />
         </h1>
         <p className="subtitle">
           ただのコード置き場。ドメインもこのサイトも思いつきで作りました。
@@ -70,7 +70,10 @@ export default function Home() {
               <article className="project-card">
                 <h3>
                   <a href={p.url} target="_blank" rel="noreferrer">
-                    {p.name}
+                    {p.name}{" "}
+                    <span className="ext-arrow" aria-hidden="true">
+                      ↗
+                    </span>
                   </a>
                 </h3>
                 <p>{p.description}</p>
