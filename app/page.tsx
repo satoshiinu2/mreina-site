@@ -91,33 +91,39 @@ export default function Home() {
       <section id="tools">
         <h2>Tools</h2>
         <div className="tools-scroll">
-          {tools.map((t) => (
-            <article className="project-card" key={t.href}>
-              <h3>
-                <a href={t.href}>{t.name}</a>
-              </h3>
-              <p>{t.description}</p>
-            </article>
+          {tools.map((t, i) => (
+            <Reveal key={t.href} delay={Math.min(i * 120, 600)}>
+              <article className="project-card">
+                <h3>
+                  <a href={t.href}>{t.name}</a>
+                </h3>
+                <p>{t.description}</p>
+              </article>
+            </Reveal>
           ))}
         </div>
-        <p>
-          <a href="/tools">→ ツール一覧</a>
-        </p>
+        <Reveal delay={120}>
+          <p>
+            <a href="/tools">→ ツール一覧</a>
+          </p>
+        </Reveal>
       </section>
 
       <section id="links">
         <h2>Links</h2>
-        <ul className="link-list">
-          <li>
-            <a
-              href="https://github.com/satoshiinu2"
-              target="_blank"
-              rel="noreferrer"
-            >
-              GitHub — satoshiinu2
-            </a>
-          </li>
-        </ul>
+        <Reveal>
+          <ul className="link-list">
+            <li>
+              <a
+                href="https://github.com/satoshiinu2"
+                target="_blank"
+                rel="noreferrer"
+              >
+                GitHub — satoshiinu2
+              </a>
+            </li>
+          </ul>
+        </Reveal>
       </section>
     </>
   );

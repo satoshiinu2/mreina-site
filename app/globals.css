@@ -138,12 +138,19 @@ section:first-of-type h2 {
   scroll-snap-type: x proximity;
   scroll-padding: 0 24px;
   -webkit-overflow-scrolling: touch;
-  mask-image: linear-gradient(to right, black calc(100% - 32px), transparent);
+  /* mask-image はここには付けない。WebKit でスクロールコンテナに
+     マスクを付けると中身が描画されなくなることがあるため。
+     横スクロールできる合図は、端に見える次のカードに任せる。 */
+}
+
+.tools-scroll .reveal {
+  flex: 0 0 250px;
+  scroll-snap-align: start;
 }
 
 .tools-scroll .project-card {
-  flex: 0 0 250px;
-  scroll-snap-align: start;
+  width: 100%;
+  height: 100%;
 }
 
 .tools-scroll::-webkit-scrollbar {
@@ -466,6 +473,17 @@ section:first-of-type h2 {
   transform: none;
 }
 
+/* Tools は横スクロールに合わせて右から入る。移動量と時間は
+   通常の reveal より大きくして、動きが見えるようにする。 */
+.tools-scroll .reveal {
+  transform: translateX(56px);
+  transition-duration: 0.9s;
+}
+
+.tools-scroll .reveal.is-in {
+  transform: none;
+}
+
 .project-grid .reveal,
 .project-grid .project-card {
   height: 100%;
@@ -477,6 +495,7 @@ section:first-of-type h2 {
   border-bottom: 1px solid var(--border);
   padding: 10px 0;
   white-space: nowrap;
+  -webkit-mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
   mask-image: linear-gradient(to right, transparent, black 24px, black calc(100% - 24px), transparent);
 }
 
@@ -505,7 +524,8 @@ section:first-of-type h2 {
   .tag-marquee-track {
     animation: none;
   }
-  .reveal {
+  .reveal,
+  .tools-scroll .reveal {
     opacity: 1;
     transform: none;
     transition: none;
