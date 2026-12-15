@@ -130,27 +130,25 @@ section:first-of-type h2 {
   gap: 16px;
 }
 
-.tools-scroll {
-  display: flex;
-  gap: 16px;
-  overflow-x: auto;
-  padding-bottom: 12px;
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 24px;
-  -webkit-overflow-scrolling: touch;
-  /* mask-image はここには付けない。WebKit でスクロールコンテナに
-     マスクを付けると中身が描画されなくなることがあるため。
-     横スクロールできる合図は、端に見える次のカードに任せる。 */
-}
-
 .tools-scroll .reveal {
   flex: 0 0 250px;
   scroll-snap-align: start;
+  transform: none;            /* 外側は動かさない */
+  overflow-x: clip;           /* ずれた分をスクロール幅に含めない */
+  overflow-y: visible;        /* hover の浮きは切らない */
+  transition: opacity 0.9s var(--ease-out);
 }
 
-.tools-scroll .project-card {
-  width: 100%;
-  height: 100%;
+.tools-scroll .reveal > .project-card {
+  translate: 56px 0;          /* transform と別プロパティなので hover と干渉しない */
+  transition:
+    translate 0.9s var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.tools-scroll .reveal.is-in > .project-card {
+  translate: 0 0;
 }
 
 .tools-scroll::-webkit-scrollbar {
@@ -535,5 +533,8 @@ section:first-of-type h2 {
     transform: none;
     transition: none;
   }
+  .tools-scroll .reveal > .project-card {
+  translate: none;
+}
 }
 
