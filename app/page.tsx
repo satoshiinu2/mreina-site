@@ -93,6 +93,9 @@ export default function Home() {
 
       <section id="tools">
         <h2>Tools</h2>
+        <noscript>
+          <style>{`.hitem > .project-card { opacity: 1; translate: none; }`}</style>
+        </noscript>
         <HScroller>
           {tools.map((t, i) => (
             <div
