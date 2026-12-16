@@ -1,5 +1,5 @@
 import Reveal from "./_components/Reveal";
-import HSlide from "./_components/HSlide";
+import HScroller from "./_components/HScroller";
 import { tools } from "./tools/tools-data";
 
 const DO_SHOW_MARQUEE = false;
@@ -93,18 +93,18 @@ export default function Home() {
 
       <section id="tools">
         <h2>Tools</h2>
-        <div className="tools-scroll" data-hscroll>
+        <HScroller>
           {tools.map((t, i) => (
-            <HSlide key={t.href} delay={i < 3 ? i * 100 : 0}>
+            <div className="hitem" key={t.href}>
               <article className="project-card">
                 <h3>
                   <a href={t.href}>{t.name}</a>
                 </h3>
                 <p>{t.description}</p>
               </article>
-            </HSlide>
+            </div>
           ))}
-        </div>
+        </HScroller>
         <Reveal delay={120}>
           <p>
             <a href="/tools">→ ツール一覧</a>

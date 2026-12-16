@@ -131,6 +131,7 @@ section:first-of-type h2 {
 }
 
 .tools-scroll {
+  position: relative; /* offsetLeft の基準 */
   display: flex;
   flex-direction: row;
   flex-wrap: nowrap;
@@ -144,7 +145,7 @@ section:first-of-type h2 {
      マスクを付けると中身が描画されなくなることがあるため。 */
 }
 
-.tools-scroll .hslide {
+.tools-scroll .hitem {
   flex: 0 0 250px;
 }
 
@@ -473,28 +474,9 @@ section:first-of-type h2 {
   transform: none;
 }
 
-/* Tools: HSlide が見える手前で is-in を付ける。
-   外側は動かさず、中のカードだけ右から入れる（スクロール幅を変えない）。 */
-.hslide {
-  opacity: 0;
-  overflow-x: clip;
-  transition: opacity var(--dur-med) var(--ease-out);
-}
-
-.hslide.is-in {
-  opacity: 1;
-}
-
-.hslide > .project-card {
-  translate: 24px 0;
-  transition:
-    translate var(--dur-med) var(--ease-out),
-    border-color var(--dur-fast) var(--ease-out),
-    transform var(--dur-fast) var(--ease-out);
-}
-
-.hslide.is-in > .project-card {
-  translate: 0 0;
+/* Tools: スクロール量に連動して HScroller が opacity / translate を動かす。 */
+.hitem > .project-card {
+  will-change: translate, opacity;
 }
 
 .project-grid .reveal,
@@ -537,14 +519,9 @@ section:first-of-type h2 {
   .tag-marquee-track {
     animation: none;
   }
-  .reveal,
-  .hslide {
+  .reveal {
     opacity: 1;
     transform: none;
-    transition: none;
-  }
-  .hslide > .project-card {
-    translate: none;
     transition: none;
   }
   .project-card,
