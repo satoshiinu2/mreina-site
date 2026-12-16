@@ -47,14 +47,12 @@ export default function Home() {
     <>
       <section className="hero">
         <h1 aria-label="No leaks here. Just code.">
-          <WordRise text="No leaks here." />
-          <br />
-          <WordRise text="Just code." base={240} />
+          <WordRise text="Don't Accept Default" />
         </h1>
         <p className="subtitle">
-          ただのコード置き場。ドメインもこのサイトも思いつきで作りました。
+          Fuck company control.
           <br />
-          中身は、開発中のアプリや作ったツールです。
+          Build better alternatives.
         </p>
       </section>
 
