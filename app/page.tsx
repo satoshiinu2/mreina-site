@@ -1,4 +1,5 @@
 import Reveal from "./_components/Reveal";
+import HSlide from "./_components/HSlide";
 import { tools } from "./tools/tools-data";
 
 const DO_SHOW_MARQUEE = false;
@@ -58,9 +59,11 @@ export default function Home() {
         </p>
       </section>
 
-      DO_SHOW_MARQUEE && <div className="tag-marquee" aria-hidden="true">
-        <span className="tag-marquee-track">{MARQUEE.repeat(2)}</span>
-      </div>
+      {DO_SHOW_MARQUEE && (
+        <div className="tag-marquee" aria-hidden="true">
+          <span className="tag-marquee-track">{MARQUEE.repeat(2)}</span>
+        </div>
+      )}
 
       <section id="projects">
         <h2>Projects</h2>
@@ -90,16 +93,16 @@ export default function Home() {
 
       <section id="tools">
         <h2>Tools</h2>
-        <div className="tools-scroll">
+        <div className="tools-scroll" data-hscroll>
           {tools.map((t, i) => (
-            <Reveal key={t.href} delay={Math.min(i * 120, 600)}>
+            <HSlide key={t.href} delay={i < 3 ? i * 100 : 0}>
               <article className="project-card">
                 <h3>
                   <a href={t.href}>{t.name}</a>
                 </h3>
                 <p>{t.description}</p>
               </article>
-            </Reveal>
+            </HSlide>
           ))}
         </div>
         <Reveal delay={120}>

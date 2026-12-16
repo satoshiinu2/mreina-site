@@ -138,17 +138,14 @@ section:first-of-type h2 {
   overflow-x: auto;
   overflow-y: hidden;
   padding: 4px 0 12px; /* 上の余白は hover で浮いたカードが切れないように */
-  scroll-snap-type: x proximity;
-  scroll-padding: 0 24px;
   overscroll-behavior-x: contain;
   -webkit-overflow-scrolling: touch;
   /* mask-image はここには付けない。WebKit でスクロールコンテナに
      マスクを付けると中身が描画されなくなることがあるため。 */
 }
 
-.tools-scroll .reveal {
+.tools-scroll .hslide {
   flex: 0 0 250px;
-  scroll-snap-align: start;
 }
 
 .tools-scroll .project-card {
@@ -476,23 +473,27 @@ section:first-of-type h2 {
   transform: none;
 }
 
-/* Tools: 外側の .reveal は動かさず（スクロール幅が変わるのを防ぐ）、
-   中のカードだけ右から入れる。はみ出す分は overflow-x: clip で切る。 */
-.tools-scroll .reveal {
-  transform: none;
+/* Tools: HSlide が見える手前で is-in を付ける。
+   外側は動かさず、中のカードだけ右から入れる（スクロール幅を変えない）。 */
+.hslide {
+  opacity: 0;
   overflow-x: clip;
-  transition: opacity 0.9s var(--ease-out);
+  transition: opacity var(--dur-med) var(--ease-out);
 }
 
-.tools-scroll .reveal > .project-card {
-  translate: 56px 0;
+.hslide.is-in {
+  opacity: 1;
+}
+
+.hslide > .project-card {
+  translate: 24px 0;
   transition:
-    translate 0.9s var(--ease-out),
+    translate var(--dur-med) var(--ease-out),
     border-color var(--dur-fast) var(--ease-out),
     transform var(--dur-fast) var(--ease-out);
 }
 
-.tools-scroll .reveal.is-in > .project-card {
+.hslide.is-in > .project-card {
   translate: 0 0;
 }
 
@@ -537,12 +538,12 @@ section:first-of-type h2 {
     animation: none;
   }
   .reveal,
-  .tools-scroll .reveal {
+  .hslide {
     opacity: 1;
     transform: none;
     transition: none;
   }
-  .tools-scroll .reveal > .project-card {
+  .hslide > .project-card {
     translate: none;
     transition: none;
   }
