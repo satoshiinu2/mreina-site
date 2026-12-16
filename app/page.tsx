@@ -1,6 +1,8 @@
 import Reveal from "./_components/Reveal";
 import { tools } from "./tools/tools-data";
 
+const DO_SHOW_MARQUEE = false;
+
 type Project = {
   name: string;
   description: string;
@@ -56,7 +58,7 @@ export default function Home() {
         </p>
       </section>
 
-      <div className="tag-marquee" aria-hidden="true">
+      DO_SHOW_MARQUEE && <div className="tag-marquee" aria-hidden="true">
         <span className="tag-marquee-track">{MARQUEE.repeat(2)}</span>
       </div>
 
