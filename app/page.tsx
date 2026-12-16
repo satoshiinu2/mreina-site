@@ -95,7 +95,11 @@ export default function Home() {
         <h2>Tools</h2>
         <HScroller>
           {tools.map((t, i) => (
-            <div className="hitem" key={t.href}>
+            <div
+              className="hitem"
+              key={t.href}
+              style={{ "--i": Math.min(i, 4) } as React.CSSProperties}
+            >
               <article className="project-card">
                 <h3>
                   <a href={t.href}>{t.name}</a>

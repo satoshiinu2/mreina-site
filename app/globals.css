@@ -147,6 +147,7 @@ section:first-of-type h2 {
 
 .tools-scroll .hitem {
   flex: 0 0 250px;
+  overflow-x: clip; /* 滑り込み中のはみ出しでスクロール幅が変わらないように */
 }
 
 .tools-scroll .project-card {
@@ -474,9 +475,22 @@ section:first-of-type h2 {
   transform: none;
 }
 
-/* Tools: スクロール量に連動して HScroller が opacity / translate を動かす。 */
+/* Tools: 縦スクロールでセクションが見えたら、カードが右から滑り込む。
+   横スクロールの先のカードも同じタイミングで出現済みになる。 */
 .hitem > .project-card {
-  will-change: translate, opacity;
+  opacity: 0;
+  translate: 56px 0;
+  transition:
+    opacity 0.8s var(--ease-out),
+    translate 0.9s var(--ease-out),
+    border-color var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 90ms), calc(var(--i, 0) * 90ms), 0s, 0s;
+}
+
+.tools-scroll.is-in .hitem > .project-card {
+  opacity: 1;
+  translate: 0 0;
 }
 
 .project-grid .reveal,
@@ -522,6 +536,11 @@ section:first-of-type h2 {
   .reveal {
     opacity: 1;
     transform: none;
+    transition: none;
+  }
+  .hitem > .project-card {
+    opacity: 1;
+    translate: none;
     transition: none;
   }
   .project-card,
